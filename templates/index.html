@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7e8">
+  <title>Pop &amp; Play | Tic-Tac-Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>Pop &amp; Play</span></div>
+      <div class="header-controls">
+        <button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute sound"><span class="sound-icon" aria-hidden="true">🔊</span></button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☀️</span><span class="theme-text">Light</span></button>
+      </div>
+    </header>
+    <div class="game-layout">
+      <section class="intro" aria-labelledby="gameTitle">
+        <p class="eyebrow">A tiny game of big drama</p>
+        <h1 id="gameTitle">Tic-Tac-<span>Toe!</span></h1>
+        <p class="subtitle">Three in a row. Outsmart the little bot. Try not to gloat too much.</p>
+        <div class="scoreboard" aria-label="Scoreboard">
+          <div class="score"><span class="score-label" id="playerLabel">You</span><strong class="score-value" id="playerScore">0</strong></div>
+          <div class="score"><span class="score-label">Draws</span><strong class="score-value" id="drawScore">0</strong></div>
+          <div class="score"><span class="score-label">Bot</span><strong class="score-value" id="botScore">0</strong></div>
+        </div>
+      </section>
+      <section class="play-card" aria-label="Tic-Tac-Toe board">
+        <div class="status-row"><div class="turn-status" id="status" aria-live="polite">Choose your setup<small>Your game is waiting!</small></div><div class="thinking" id="thinking" aria-live="polite"><span class="bot-face"><span class="bot-eyes"></span></span><span>Bot is thinking<div class="dots"><i></i><i></i><i></i></div></span></div></div>
+        <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board"></div>
+        <div class="controls"><button class="action primary" id="newRound" type="button">New round</button><button class="action secondary" id="changeSetup" type="button">Change setup</button></div>
+      </section>
+    </div>
+  </main>
+  <div id="confetti" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="setupModal"><section class="setup" role="dialog" aria-modal="true" aria-labelledby="setupTitle"><h2 id="setupTitle">Ready, set, play!</h2><p>Pick your side and how silly the bot should be.</p><span class="choice-label">You play as</span><div class="choice-group" id="markChoices"><button class="choice selected" data-value="X" type="button" aria-pressed="true">✕ X</button><button class="choice" data-value="O" type="button" aria-pressed="false">◯ O</button></div><span class="choice-label">Bot mood</span><div class="choice-group" id="difficultyChoices"><button class="choice selected" data-value="easy" type="button" aria-pressed="true">Chill</button><button class="choice" data-value="medium" type="button" aria-pressed="false">Spicy</button><button class="choice" data-value="hard" type="button" aria-pressed="false">Serious</button></div><button class="start-button" id="startGame" type="button">Let’s go! <span aria-hidden="true">→</span></button></section></div>
+  <script src="{{ url_for('static', filename='js/audio.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
